@@ -45,27 +45,33 @@ h1{margin:8px 0 2px;font-size:34px}
 .stagebar h2{margin:0;flex:1;font-size:22px}
 .progress{height:14px;background:#120b26;border-radius:999px;overflow:hidden;border:1px solid #4c358f;margin:8px 0 14px}
 .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .6s}
-.stage{position:relative;border-radius:26px;overflow:hidden;min-height:430px;border:3px solid #6d4fc2;box-shadow:0 18px 44px rgba(0,0,0,.55);background:#000}
+.stage{position:relative;border-radius:26px;overflow:hidden;height:min(70vh,640px);min-height:520px;border:3px solid #6d4fc2;box-shadow:0 18px 44px rgba(0,0,0,.55);background:#000}
 .stage video.cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .stage .scenery{position:absolute;inset:0}
 .scenery.school{background:linear-gradient(#7dd3fc 0 55%,#86efac 55% 100%)}
 .scenery.market{background:linear-gradient(#fde68a 0 55%,#fca5a5 55% 100%)}
 .scenery.park{background:linear-gradient(#a5f3fc 0 55%,#4ade80 55% 100%)}
 .scenery .deco{position:absolute;font-size:54px;opacity:.95}
-.curtain{position:absolute;top:0;bottom:0;width:9%;z-index:5;background:repeating-linear-gradient(90deg,#7f1d1d 0 12px,#991b1b 12px 24px);box-shadow:inset -8px 0 16px rgba(0,0,0,.5)}
+.curtain{position:absolute;top:0;bottom:0;width:4%;opacity:.9;z-index:5;background:repeating-linear-gradient(90deg,#7f1d1d 0 12px,#991b1b 12px 24px);box-shadow:inset -8px 0 16px rgba(0,0,0,.5)}
 .curtain.r{right:0;transform:scaleX(-1)} .curtain.l{left:0}
-.valance{position:absolute;top:0;left:0;right:0;height:44px;z-index:6;background:repeating-linear-gradient(90deg,#7f1d1d 0 26px,#991b1b 26px 52px);border-bottom:5px solid var(--gold);border-radius:0 0 50% 50%/0 0 22px 22px}
-.armode{position:absolute;top:54px;inset-inline-start:12px;z-index:8;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:5px 14px;font-size:14px;font-weight:700}
-.actor{position:absolute;bottom:86px;z-index:7;text-align:center;transition:left .5s;animation:bob 2.2s ease-in-out infinite}
-.actor .face{font-size:118px;line-height:1;filter:drop-shadow(0 14px 14px rgba(0,0,0,.45))}
-.actor .shadow{width:110px;height:20px;background:rgba(0,0,0,.35);border-radius:50%;margin:2px auto 0}
-.actor .tag{background:rgba(0,0,0,.6);color:#fff;border-radius:999px;padding:3px 14px;font-weight:800;display:inline-block;margin-top:6px;direction:ltr}
+.valance{position:absolute;top:0;left:0;right:0;height:28px;z-index:6;background:repeating-linear-gradient(90deg,#7f1d1d 0 26px,#991b1b 26px 52px);border-bottom:5px solid var(--gold);border-radius:0 0 50% 50%/0 0 22px 22px}
+.armode{position:absolute;top:38px;inset-inline-start:12px;z-index:8;background:rgba(0,0,0,.65);color:#fff;border-radius:999px;padding:7px 16px;font-size:15px;font-weight:800}
+.stage.cam-on .curtain,.stage.cam-on .valance{display:none}
+.stage.cam-on .armode{top:12px}
+.stage.cam-on:after{content:"";position:absolute;inset:auto 0 0;height:34%;z-index:6;pointer-events:none;background:linear-gradient(transparent,rgba(0,0,0,.38))}
+.actor{position:absolute;left:50%;bottom:30px;width:min(82vw,360px);z-index:7;text-align:center;transform:translateX(-50%);animation:bob 2.2s ease-in-out infinite}
+.actor .face{font-size:clamp(190px,48vw,260px);line-height:1;filter:drop-shadow(0 14px 14px rgba(0,0,0,.45))}
+.actor .shadow{width:190px;height:28px;background:rgba(0,0,0,.35);border-radius:50%;margin:2px auto 0}
+.actor .tag{background:rgba(0,0,0,.72);color:#fff;border-radius:999px;padding:6px 20px;font-size:19px;font-weight:800;display:inline-block;margin-top:6px;direction:ltr}
 .actor.talking .face{animation:talk .45s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-12px)}}
 @keyframes talk{0%,100%{transform:scale(1) rotate(-1.5deg)}50%{transform:scale(1.06) rotate(1.5deg)}}
-.bubble{position:absolute;top:64px;inset-inline:12%;z-index:9;background:#fff;color:var(--ink);border-radius:20px;padding:16px 18px;direction:ltr;text-align:left;font-size:21px;font-weight:700;line-height:1.45;box-shadow:0 12px 28px rgba(0,0,0,.4)}
+.bubble{position:absolute;top:56px;inset-inline:7%;z-index:9;background:#fff;color:var(--ink);border-radius:20px;padding:16px 18px;direction:ltr;text-align:left;font-size:21px;font-weight:700;line-height:1.45;box-shadow:0 12px 28px rgba(0,0,0,.4)}
 .bubble:after{content:"";position:absolute;bottom:-14px;left:38%;border:8px solid transparent;border-top:14px solid #fff;border-bottom:0}
 .bubble .who{color:var(--purple);font-size:14px;text-transform:uppercase;letter-spacing:1px}
+.camnotice{margin-top:14px;background:#451a03;border:2px solid var(--gold);color:#fff7ed;border-radius:18px;padding:16px 18px;line-height:1.95;font-size:17px;font-weight:700}
+.camnotice b{color:var(--gold2)}
+.cambtn{background:linear-gradient(135deg,#16a34a,#166534);color:#fff;box-shadow:0 8px 20px rgba(22,163,74,.35)}
 .prompt{background:var(--card);border:1px solid #4c358f;border-radius:18px;padding:14px 18px;margin-top:14px;line-height:1.9;font-size:17px}
 .controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .controls button{flex:1;min-width:150px;padding:16px;border-radius:16px;font-size:18px;font-weight:800}
@@ -121,7 +127,7 @@ footer{text-align:center;color:var(--muted);margin-top:26px;line-height:1.9;font
   <div class="stories" id="stories"></div>
   <div class="how">
     <h3>إزاي تلعب؟ 🎬</h3>
-    ١) اختار قصة، واسمح للكاميرا عشان الشخصيات تظهر في مكانك الحقيقي (واقع معزز).<br>
+    ١) اختار قصة، واضغط <b>«📷 تشغيل الكاميرا»</b> واسمح للكاميرا عشان الشخصيات تظهر كبيرة على الحائط أو في مكانك الحقيقي (واقع معزز). لو فتحت الرابط من واتساب والكاميرا ما اشتغلتش، افتح نفس الرابط في <b>Chrome</b>.<br>
     ٢) اسمع الشخصية وهي بتتكلم إنجليزي، واضغط «اسمع الشخصية» لو عايز تسمع تاني.<br>
     ٣) رد بصوتك من زرار الميكروفون 🎤 أو اختار الإجابة من الأزرار.<br>
     ٤) لو غلطت، الشخصية هتساعدك بلطف جوه الحوار… من غير إحراج خالص 💜<br>
@@ -145,11 +151,13 @@ footer{text-align:center;color:var(--muted);margin-top:26px;line-height:1.9;font
     <div class="bubble" id="bubble"><div class="who" id="bubbleWho"></div><span id="bubbleText"></span></div>
     <div class="actor" id="actor"><div class="face" id="actorFace">🦊</div><div class="shadow"></div><span class="tag" id="actorTag"></span></div>
   </div>
+  <div class="camnotice hidden" id="camNotice" role="alert"></div>
   <div class="prompt" id="prompt"></div>
   <div class="controls">
     <button class="listenbtn" onclick="speakLine()">🔊 اسمع الشخصية</button>
     <button class="micbtn hidden" id="micBtn" onclick="startMic()">🎤 رد بصوتك</button>
-    <button class="ghostbtn" id="camBtn" onclick="toggleCamera()">📷 شغّل الكاميرا (واقع معزز)</button>
+    <button class="cambtn" id="camBtn" onclick="toggleCamera()">📷 تشغيل الكاميرا</button>
+    <button class="ghostbtn hidden" id="flipBtn" onclick="flipCamera()">🔄 تبديل الكاميرا (أمامية/خلفية)</button>
   </div>
   <div class="heard hidden" id="heard"></div>
   <div class="answers" id="answers"></div>
@@ -209,7 +217,7 @@ const LS="living-word-theatre-v1";
 let S=JSON.parse(localStorage.getItem(LS)||"{}");
 S.name=S.name||""; S.points=S.points||0; S.done=S.done||{};
 function save(){localStorage.setItem(LS,JSON.stringify(S))}
-let cur=null,sceneIdx=0,sceneScore=0,tries=0,answered=false,camStream=null;
+let cur=null,sceneIdx=0,sceneScore=0,tries=0,answered=false,camStream=null,facing="environment";
 const $=id=>document.getElementById(id);
 function show(id){["homeView","stageView","certView"].forEach(v=>$(v).classList.toggle("hidden",v!==id));window.scrollTo(0,0)}
 function showHome(){stopCamera();renderHome();show("homeView")}
@@ -258,24 +266,51 @@ function checkVoice(alts){
   const ok=alts.some(a=>{const n=norm(a);return sc.keys.some(k=>n.includes(k))||n===norm(sc.options[sc.correct])});
   if(ok)answerCorrect();else answerWrong();
 }
+function camNotice(html){const n=$("camNotice");if(!n)return;if(html){n.innerHTML=html;n.classList.remove("hidden")}else{n.innerHTML="";n.classList.add("hidden")}}
 async function toggleCamera(){camStream?stopCamera():startCamera()}
 async function startCamera(){
-  try{
-    camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false});
-    const v=$("camVideo");v.srcObject=camStream;v.classList.remove("hidden");
-    $("scenery").classList.add("hidden");
-    $("arMode").textContent="📷 واقع معزز — الشخصية في مكانك!";
-    $("camBtn").textContent="🎭 اقفل الكاميرا";
-  }catch(e){
-    $("arMode").textContent="🎭 مسرح مرسوم (الكاميرا مش متاحة)";
+  if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    camNotice("⚠️ <b>الكاميرا مش متاحة هنا.</b><br>افتح رابط التطبيق في متصفح <b>Chrome</b> (مش من داخل واتساب)، وبعدين اضغط «📷 تشغيل الكاميرا» واسمح باستخدام الكاميرا. الشخصية ظاهرة كبيرة على المسرح لحد ما الكاميرا تشتغل.");
+    return false;
   }
+  $("camBtn").textContent="⏳ جاري تشغيل الكاميرا…";
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720}},audio:false});
+    if(camStream)camStream.getTracks().forEach(t=>t.stop());
+    camStream=stream;
+    const v=$("camVideo");v.srcObject=camStream;v.classList.remove("hidden");
+    try{await v.play()}catch(e){}
+    $("scenery").classList.add("hidden");
+    $("stage").classList.add("cam-on");
+    $("arMode").textContent=facing==="environment"?"📷 الكاميرا الخلفية شغالة — وجّهها على الحائط":"🤳 الكاميرا الأمامية شغالة";
+    $("camBtn").textContent="📷 إيقاف الكاميرا";
+    $("flipBtn").classList.remove("hidden");
+    camNotice("");
+    return true;
+  }catch(e){
+    $("camBtn").textContent="📷 تشغيل الكاميرا";
+    const denied=e&&(e.name==="NotAllowedError"||e.name==="SecurityError");
+    camNotice(denied
+      ?"⚠️ <b>إذن الكاميرا مرفوض، عشان كده الشخصية مش ظاهرة على الحائط.</b><br>افتح رابط التطبيق في متصفح <b>Chrome</b> (مش من داخل واتساب)، واضغط «📷 تشغيل الكاميرا»، ولما يطلب الإذن اختار <b>السماح / Allow</b>. لو رفضت قبل كده: من إعدادات الموقع في Chrome فعّل الكاميرا وبعدين حدّث الصفحة."
+      :"⚠️ <b>الكاميرا ما اشتغلتش على الجهاز ده.</b><br>جرّب تفتح رابط التطبيق في متصفح <b>Chrome</b> واضغط «📷 تشغيل الكاميرا» واسمح بالكاميرا. الشخصية ظاهرة كبيرة على المسرح المرسوم دلوقتي.");
+    return false;
+  }
+}
+async function flipCamera(){
+  const prev=facing;
+  facing=facing==="environment"?"user":"environment";
+  if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}
+  const ok=await startCamera();
+  if(!ok){facing=prev;await startCamera()}
 }
 function stopCamera(){
   if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}
   const v=$("camVideo");if(v){v.srcObject=null;v.classList.add("hidden")}
   const sc=$("scenery");if(sc)sc.classList.remove("hidden");
+  const st=$("stage");if(st)st.classList.remove("cam-on");
   const m=$("arMode");if(m)m.textContent="🎭 مسرح مرسوم";
-  const b=$("camBtn");if(b)b.textContent="📷 شغّل الكاميرا (واقع معزز)";
+  const b=$("camBtn");if(b)b.textContent="📷 تشغيل الكاميرا";
+  const f=$("flipBtn");if(f)f.classList.add("hidden");
 }
 function startStory(id){
   cur=STORIES.find(s=>s.id===id);sceneIdx=0;sceneScore=0;
@@ -285,7 +320,7 @@ function startStory(id){
   scn.innerHTML=cur.deco.map((d,i)=>'<span class="deco" style="top:'+(8+i*9)+'%;'+(i%2?"left":"right")+':'+(6+i*4)+'%">'+d+'</span>').join("");
   $("micBtn").classList.toggle("hidden",!SR);
   renderScene();
-  startCamera();
+  camNotice("📷 عشان الشخصية تظهر كبيرة على الحائط: اضغط <b>«تشغيل الكاميرا»</b> تحت، واسمح بالكاميرا، ووجّه الكاميرا الخلفية على الحائط. لو انت فاتح من واتساب والكاميرا ما اشتغلتش، افتح نفس الرابط في <b>Chrome</b>.");
 }
 function exitStory(){if(window.speechSynthesis)speechSynthesis.cancel();showHome()}
 function renderScene(){
@@ -293,7 +328,7 @@ function renderScene(){
   $("progBar").style.width=(sceneIdx/cur.scenes.length*100)+"%";
   $("scenePoints").textContent=sceneScore;
   $("actorFace").textContent=sc.face;$("actorTag").textContent=sc.who;
-  $("actor").style.left=(18+sceneIdx*9)+"%";
+  $("actor").style.left="50%";
   $("bubbleWho").textContent=sc.who+" says:";
   $("bubbleText").textContent=sc.line;
   $("prompt").innerHTML="🎬 <b>المشهد "+(sceneIdx+1)+" من "+cur.scenes.length+":</b> "+sc.prompt;

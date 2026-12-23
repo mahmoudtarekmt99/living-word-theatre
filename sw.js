@@ -1,4 +1,4 @@
-const CACHE = "living-word-theatre-v2";
+const CACHE = "living-word-theatre-v3";
 const ASSETS = ["./", "index.html", "install.html", "manifest.json", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
