@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تكلم مع أبطال القصة</title>
+<meta name="theme-color" content="#5b21b6">
+<meta name="description" content="شخصيات كرتونية تتكلم إنجليزي من كاميرا جوالك، وانت ترد عليها بصوتك عشان القصة تكمل">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--purple:#5b21b6;--purple2:#7c3aed;--gold:#f59e0b;--gold2:#fbbf24;--ink:#1e1b2e;--bg:#17102b;--card:#241a45;--card2:#2e2160;--text:#f5f0ff;--muted:#c4b5e8;--green:#22c55e;--red:#f87171}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1200px 600px at 50% -10%,#3b1d7a,var(--bg));color:var(--text);min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:none}
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px 90px}
+header.top{text-align:center;padding:18px 8px 6px}
+.logo{font-size:64px;line-height:1;filter:drop-shadow(0 8px 18px rgba(0,0,0,.5))}
+h1{margin:8px 0 2px;font-size:34px}
+.en-title{direction:ltr;color:var(--gold2);font-weight:700;letter-spacing:.5px}
+.sub{color:var(--muted);margin:8px auto;max-width:560px;line-height:1.8}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.stat{background:var(--card);border:1px solid #4c358f;border-radius:16px;padding:10px 18px;font-weight:700}
+.stat b{color:var(--gold2);font-size:20px}
+.namebar{display:flex;gap:10px;max-width:520px;margin:10px auto}
+.namebar input{flex:1;padding:14px 16px;border-radius:14px;border:2px solid #4c358f;background:#120b26;color:#fff;font-size:17px;font-family:inherit}
+.bigbtn{background:linear-gradient(135deg,var(--gold),#d97706);color:#2a1600;font-weight:800;font-size:18px;padding:14px 22px;border-radius:16px;box-shadow:0 8px 20px rgba(245,158,11,.35)}
+.bigbtn:active{transform:scale(.97)}
+.ghostbtn{background:var(--card2);color:var(--text);border:1px solid #5b439e;font-weight:700;font-size:16px;padding:12px 18px;border-radius:14px}
+.stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:18px}
+.story{background:linear-gradient(160deg,var(--card2),var(--card));border:2px solid #4c358f;border-radius:22px;padding:20px;text-align:center;transition:.2s;color:var(--text)}
+.story:active{transform:scale(.98)}
+.story .ic{font-size:72px;line-height:1.15}
+.story h3{margin:8px 0 4px;font-size:22px}
+.story .en{direction:ltr;color:var(--gold2);font-weight:700}
+.story p{color:var(--muted);line-height:1.7;margin:8px 0}
+.value{display:inline-block;background:#3b1d7a;border:1px solid #6d4fc2;color:#e9d5ff;border-radius:999px;padding:4px 14px;font-size:14px;font-weight:700}
+.donebadge{color:var(--green);font-weight:800;margin-top:8px}
+.how{background:var(--card);border:1px solid #4c358f;border-radius:20px;padding:18px;margin-top:20px;line-height:2}
+.how h3{margin:0 0 6px}
+.hidden{display:none!important}
+.stagebar{display:flex;align-items:center;gap:10px;margin:10px 0}
+.stagebar h2{margin:0;flex:1;font-size:22px}
+.progress{height:14px;background:#120b26;border-radius:999px;overflow:hidden;border:1px solid #4c358f;margin:8px 0 14px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .6s}
+.stage{position:relative;border-radius:26px;overflow:hidden;min-height:430px;border:3px solid #6d4fc2;box-shadow:0 18px 44px rgba(0,0,0,.55);background:#000}
+.stage video.cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .scenery{position:absolute;inset:0}
+.scenery.school{background:linear-gradient(#7dd3fc 0 55%,#86efac 55% 100%)}
+.scenery.market{background:linear-gradient(#fde68a 0 55%,#fca5a5 55% 100%)}
+.scenery.park{background:linear-gradient(#a5f3fc 0 55%,#4ade80 55% 100%)}
+.scenery .deco{position:absolute;font-size:54px;opacity:.95}
+.curtain{position:absolute;top:0;bottom:0;width:9%;z-index:5;background:repeating-linear-gradient(90deg,#7f1d1d 0 12px,#991b1b 12px 24px);box-shadow:inset -8px 0 16px rgba(0,0,0,.5)}
+.curtain.r{right:0;transform:scaleX(-1)} .curtain.l{left:0}
+.valance{position:absolute;top:0;left:0;right:0;height:44px;z-index:6;background:repeating-linear-gradient(90deg,#7f1d1d 0 26px,#991b1b 26px 52px);border-bottom:5px solid var(--gold);border-radius:0 0 50% 50%/0 0 22px 22px}
+.armode{position:absolute;top:54px;inset-inline-start:12px;z-index:8;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:5px 14px;font-size:14px;font-weight:700}
+.actor{position:absolute;bottom:86px;z-index:7;text-align:center;transition:left .5s;animation:bob 2.2s ease-in-out infinite}
+.actor .face{font-size:118px;line-height:1;filter:drop-shadow(0 14px 14px rgba(0,0,0,.45))}
+.actor .shadow{width:110px;height:20px;background:rgba(0,0,0,.35);border-radius:50%;margin:2px auto 0}
+.actor .tag{background:rgba(0,0,0,.6);color:#fff;border-radius:999px;padding:3px 14px;font-weight:800;display:inline-block;margin-top:6px;direction:ltr}
+.actor.talking .face{animation:talk .45s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes talk{0%,100%{transform:scale(1) rotate(-1.5deg)}50%{transform:scale(1.06) rotate(1.5deg)}}
+.bubble{position:absolute;top:64px;inset-inline:12%;z-index:9;background:#fff;color:var(--ink);border-radius:20px;padding:16px 18px;direction:ltr;text-align:left;font-size:21px;font-weight:700;line-height:1.45;box-shadow:0 12px 28px rgba(0,0,0,.4)}
+.bubble:after{content:"";position:absolute;bottom:-14px;left:38%;border:8px solid transparent;border-top:14px solid #fff;border-bottom:0}
+.bubble .who{color:var(--purple);font-size:14px;text-transform:uppercase;letter-spacing:1px}
+.prompt{background:var(--card);border:1px solid #4c358f;border-radius:18px;padding:14px 18px;margin-top:14px;line-height:1.9;font-size:17px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.controls button{flex:1;min-width:150px;padding:16px;border-radius:16px;font-size:18px;font-weight:800}
+.listenbtn{background:linear-gradient(135deg,var(--purple2),var(--purple));color:#fff}
+.micbtn{background:linear-gradient(135deg,#dc2626,#991b1b);color:#fff}
+.micbtn.rec{animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.6)}50%{box-shadow:0 0 0 16px rgba(220,38,38,0)}}
+.heard{direction:ltr;text-align:left;background:#120b26;border:1px dashed #6d4fc2;border-radius:14px;padding:12px 16px;margin-top:12px;color:#e9d5ff;min-height:24px}
+.answers{display:grid;gap:10px;margin-top:14px}
+.answer{direction:ltr;text-align:left;background:var(--card2);color:#fff;border:2px solid #5b439e;border-radius:16px;padding:16px 18px;font-size:19px;font-weight:700}
+.answer:active{transform:scale(.99)}
+.answer.correct{background:#14532d;border-color:var(--green)}
+.answer.wrong{background:#450a0a;border-color:var(--red);opacity:.75}
+.answer.hint{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,158,11,.4)}
+.feedback{margin-top:14px;border-radius:16px;padding:14px 18px;line-height:1.9;font-size:17px;display:none}
+.feedback.good{display:block;background:#052e16;border:1px solid var(--green)}
+.feedback.soft{display:block;background:#2e1065;border:1px solid var(--purple2)}
+.feedback .en{direction:ltr;display:block;font-weight:700;color:#fde68a}
+.nextrow{margin-top:14px;text-align:center}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.confetti i{position:absolute;top:-20px;font-size:26px;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.9}}
+.cert{background:linear-gradient(160deg,#fffbeb,#fef3c7);color:#451a03;border:6px double var(--gold);border-radius:24px;padding:30px 22px;text-align:center;margin-top:18px}
+.cert .seal{font-size:70px}
+.cert h2{margin:6px 0;font-size:30px}
+.cert .name{font-size:34px;font-weight:900;color:var(--purple);margin:10px 0}
+.cert p{line-height:2;font-size:17px}
+.cert .stars{font-size:34px;letter-spacing:6px}
+footer{text-align:center;color:var(--muted);margin-top:26px;line-height:1.9;font-size:14px}
+@media print{body{background:#fff}.wrap>*{display:none}.wrap>#certView{display:block!important}button{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section id="homeView">
+  <header class="top">
+    <div class="logo">🎭</div>
+    <h1>تكلم مع أبطال القصة</h1>
+    <div class="en-title">Talk to the Story Heroes</div>
+    <p class="sub">الشخصيات الكرتونية هتظهر قدامك من كاميرا جوالك وتتكلم إنجليزي… وانت ترد عليها بصوتك عشان القصة تكمل! كل رد صح يفتح مشهد جديد ⭐</p>
+  </header>
+  <div class="stats">
+    <div class="stat">⭐ نقاطي <b id="totalPoints">0</b></div>
+    <div class="stat">🏆 قصص خلصتها <b id="doneCount">0</b> / 3</div>
+  </div>
+  <div class="namebar">
+    <input id="studentName" placeholder="اكتب اسمك يا بطل ✍️" maxlength="40">
+    <button class="bigbtn" onclick="saveName()">حفظ</button>
+  </div>
+  <div style="text-align:center;margin-top:10px">
+    <button class="ghostbtn hidden" id="installBtn">📲 ثبّت التطبيق على جوالك</button>
+  </div>
+  <div class="stories" id="stories"></div>
+  <div class="how">
+    <h3>إزاي تلعب؟ 🎬</h3>
+    ١) اختار قصة، واسمح للكاميرا عشان الشخصيات تظهر في مكانك الحقيقي (واقع معزز).<br>
+    ٢) اسمع الشخصية وهي بتتكلم إنجليزي، واضغط «اسمع الشخصية» لو عايز تسمع تاني.<br>
+    ٣) رد بصوتك من زرار الميكروفون 🎤 أو اختار الإجابة من الأزرار.<br>
+    ٤) لو غلطت، الشخصية هتساعدك بلطف جوه الحوار… من غير إحراج خالص 💜<br>
+    ٥) خلّص القصة وخد نقاطك وشهادتك 🏆
+  </div>
+  <footer>تكلم مع أبطال القصة — تعلّم إنجليزي وانت بتمثّل 🎭<br>إعداد أستاذ محمود طارق</footer>
+</section>
+
+<section id="stageView" class="hidden">
+  <div class="stagebar">
+    <button class="ghostbtn" onclick="exitStory()">⬅️ القصص</button>
+    <h2 id="storyTitle"></h2>
+    <div class="stat">⭐ <b id="scenePoints">0</b></div>
+  </div>
+  <div class="progress"><i id="progBar"></i></div>
+  <div class="stage" id="stage">
+    <video class="cam hidden" id="camVideo" autoplay playsinline muted></video>
+    <div class="scenery" id="scenery"></div>
+    <div class="valance"></div><div class="curtain l"></div><div class="curtain r"></div>
+    <div class="armode" id="arMode">🎭 مسرح مرسوم</div>
+    <div class="bubble" id="bubble"><div class="who" id="bubbleWho"></div><span id="bubbleText"></span></div>
+    <div class="actor" id="actor"><div class="face" id="actorFace">🦊</div><div class="shadow"></div><span class="tag" id="actorTag"></span></div>
+  </div>
+  <div class="prompt" id="prompt"></div>
+  <div class="controls">
+    <button class="listenbtn" onclick="speakLine()">🔊 اسمع الشخصية</button>
+    <button class="micbtn hidden" id="micBtn" onclick="startMic()">🎤 رد بصوتك</button>
+    <button class="ghostbtn" id="camBtn" onclick="toggleCamera()">📷 شغّل الكاميرا (واقع معزز)</button>
+  </div>
+  <div class="heard hidden" id="heard"></div>
+  <div class="answers" id="answers"></div>
+  <div class="feedback" id="feedback"></div>
+  <div class="nextrow hidden" id="nextRow"><button class="bigbtn" id="nextBtn" onclick="nextScene()">المشهد اللي بعده 🎬</button></div>
+</section>
+
+<section id="certView" class="hidden">
+  <div class="cert">
+    <div class="seal">🏆</div>
+    <h2>شهادة بطل القصة</h2>
+    <div class="en-title" style="color:#92400e">Talk to the Story Heroes Certificate</div>
+    <p>تشهد إدارة تكلم مع أبطال القصة بأن البطل</p>
+    <div class="name" id="certName"></div>
+    <p id="certText"></p>
+    <div class="stars" id="certStars"></div>
+    <p id="certDate"></p>
+    <p><b>أستاذ محمود طارق</b> 🎭</p>
+  </div>
+  <div class="controls">
+    <button class="bigbtn" onclick="window.print()">🖨️ اطبع / احفظ الشهادة</button>
+    <button class="ghostbtn" onclick="showHome()">⬅️ ارجع للقصص</button>
+  </div>
+</section>
+</div>
+<div class="confetti hidden" id="confetti"></div>
+
+<script>
+"use strict";
+const STORIES=[
+{id:"school",icon:"🏫",title:"يوم في المدرسة",en:"A Day at School",value:"قيمة: الصداقة والاجتهاد",desc:"قابل فوكسي في أول يوم مدرسة، وساعده يتعرف على أصحاب جداد.",sceneClass:"school",deco:["🏫","🌳","☀️","🎒"],scenes:[
+{face:"🦊",who:"Foxy",line:"Hello! My name is Foxy. What is your name?",prompt:"فوكسي بيعرّف نفسه وبيسألك عن اسمك. رد عليه وقول اسمك!",options:["Hello! My name is Ali.","I am fine, thank you.","Goodbye, Foxy!"],correct:0,keys:["my name is","hello"],hint:"No problem! Try this: Hello! My name is...",hintAr:"مفيش مشكلة! جرّب تقول: Hello! My name is وبعدها اسمك.",praise:"Great! Nice to meet you, my friend!"},
+{face:"🦊",who:"Foxy",line:"Nice to meet you! How are you today?",prompt:"فوكسي بيسألك: عامل إيه النهاردة؟",options:["I am seven years old.","I am happy today, thank you!","It is a book."],correct:1,keys:["happy","fine","good","great"],hint:"You can say: I am happy today!",hintAr:"تقدر تقول: I am happy today يعني أنا مبسوط النهاردة.",praise:"Wonderful! I am happy too!"},
+{face:"🐰",who:"Lulu",line:"Hi! I am Lulu. Do you like English?",prompt:"لولو بتسألك: بتحب الإنجليزي؟",options:["Yes, I like English very much!","No, it is red.","I go to school by bus."],correct:0,keys:["yes","like english","love english"],hint:"Say: Yes, I like English!",hintAr:"قول: Yes, I like English يعني أيوه بحب الإنجليزي.",praise:"Me too! English is fun!"},
+{face:"🐰",who:"Lulu",line:"Look! This is our classroom. What colour is the door?",prompt:"لولو بتوريك الفصل وبتسأل عن لون الباب. الباب أزرق!",options:["The door is green.","The door is blue.","The door is a cat."],correct:1,keys:["blue"],hint:"The door is blue. Blue like the sky!",hintAr:"الباب أزرق، والأزرق بالإنجليزي Blue.",praise:"Correct! Blue is my favourite colour!"},
+{face:"🦊",who:"Foxy",line:"Oh no! I lost my pencil. Can you help me, please?",prompt:"فوكسي ضيّع قلمه وبيطلب مساعدتك. هتساعده؟",options:["No, go away.","Yes, of course! Here is a pencil.","I am hungry."],correct:1,keys:["yes","of course","here is"],hint:"A kind friend says: Yes, of course!",hintAr:"الصديق الطيب بيقول: Yes, of course يعني أيوه طبعًا!",praise:"Thank you! You are a kind friend!"},
+{face:"🐰",who:"Lulu",line:"Great job today! See you tomorrow, superstar!",prompt:"اليوم خلص! ودّع لولو وقول لها هتشوفها بكرة.",options:["See you tomorrow! Bye!","I want water.","Open the window."],correct:0,keys:["see you","bye","tomorrow"],hint:"Say: See you tomorrow!",hintAr:"قول: See you tomorrow يعني أشوفك بكرة.",praise:"Bye bye! You are a superstar!"}
+]},
+{id:"market",icon:"🛒",title:"في السوق",en:"At the Market",value:"قيمة: الأمانة والأدب",desc:"روح السوق مع باندا، واشتري فاكهة واتكلم إنجليزي بأدب.",sceneClass:"market",deco:["🍎","🍌","🧺","🏪"],scenes:[
+{face:"🐼",who:"Panda",line:"Welcome to my shop! What do you want today?",prompt:"باندا صاحب المحل بيسألك: عايز إيه النهاردة؟",options:["I want some apples, please.","I am a student.","It is sunny."],correct:0,keys:["apples","want","please"],hint:"Say: I want some apples, please.",hintAr:"قول: I want some apples, please يعني عايز تفاح لو سمحت.",praise:"Good choice! Apples are healthy!"},
+{face:"🐼",who:"Panda",line:"How many apples do you want?",prompt:"باندا بيسألك: عايز كام تفاحة؟",options:["I want five apples.","I want blue apples.","Apples are happy."],correct:0,keys:["five","four","three","two","six"],hint:"Count with me: one, two, three, four, five!",hintAr:"عد معايا بالإنجليزي وقول العدد اللي عايزه.",praise:"Five apples! Here you are."},
+{face:"🐼",who:"Panda",line:"Do you want bananas too?",prompt:"باندا بيسألك: عايز موز كمان؟",options:["Yes, please. I like bananas.","Bananas can fly.","My bag is big."],correct:0,keys:["yes","bananas","please"],hint:"Say: Yes, please!",hintAr:"قول: Yes, please يعني أيوه لو سمحت.",praise:"Yummy! Bananas give you energy!"},
+{face:"🐼",who:"Panda",line:"That is ten riyals, please.",prompt:"الحساب عشرة ريال. ادفع بأدب وقول اتفضل.",options:["Here you are. Thank you!","Give me money!","I do not like shops."],correct:0,keys:["here you are","thank you"],hint:"Polite words: Here you are. Thank you!",hintAr:"الكلام المؤدب: Here you are. Thank you!",praise:"Thank you! You are very polite."},
+{face:"🐱",who:"Kitty",line:"Oh! You dropped your money. Here it is!",prompt:"كيتي لقت فلوسك واقعة ورجّعتها لك. تشكرها إزاي؟",options:["Thank you! You are honest.","It is my cat.","I go home now."],correct:0,keys:["thank you","honest","kind"],hint:"Say thank you to an honest friend!",hintAr:"اشكر كيتي على أمانتها: Thank you!",praise:"You are welcome, my friend!"},
+{face:"🐼",who:"Panda",line:"Thank you for shopping! Come again soon!",prompt:"باندا بيودّعك. رد عليه بأدب.",options:["Thank you! Goodbye!","I want a car.","Close the shop!"],correct:0,keys:["thank you","goodbye","bye"],hint:"Say: Thank you! Goodbye!",hintAr:"قول: Thank you! Goodbye!",praise:"Goodbye! See you soon!"}
+]},
+{id:"help",icon:"🤝",title:"مساعدة صديق",en:"Helping a Friend",value:"قيمة: التعاون والرحمة",desc:"صديقك تايه وحزين في الحديقة… ساعده بكلمات إنجليزية طيبة.",sceneClass:"park",deco:["🌳","🌸","🦋","☀️"],scenes:[
+{face:"🐶",who:"Rex",line:"Hello... I am Rex. I am lost and sad.",prompt:"ريكس تايه وحزين. طمّنه وقول له ما يخافش.",options:["Do not worry. I can help you.","Go away, Rex.","I am playing football."],correct:0,keys:["do not worry","help you","dont worry"],hint:"Kind words: Do not worry. I can help you.",hintAr:"كلمات طيبة: Do not worry يعني ما تقلقش، أنا هساعدك.",praise:"Really? Thank you so much!"},
+{face:"🐶",who:"Rex",line:"I cannot find my house. Where is the park gate?",prompt:"ريكس بيسأل عن بوابة الحديقة. البوابة جنب الشجرة الكبيرة.",options:["The gate is next to the big tree.","The gate is in my bag.","I like ice cream."],correct:0,keys:["next to","tree","gate"],hint:"Look! Next to the big tree.",hintAr:"بص! البوابة جنب الشجرة: next to the big tree.",praise:"I see it now! Thank you!"},
+{face:"🐶",who:"Rex",line:"I am thirsty. Do you have water?",prompt:"ريكس عطشان وبيسأل عن مية. اديله مية وقول اتفضل.",options:["Yes! Here is some water.","Water is blue.","Run fast, Rex!"],correct:0,keys:["here is","water","yes"],hint:"Share your water: Here is some water.",hintAr:"شاركه المية وقول: Here is some water.",praise:"Thank you! I feel better now."},
+{face:"🦉",who:"Owl",line:"Well done! Helping others is a great value. Are you happy?",prompt:"البومة الحكيمة فخورة بيك وبتسألك: انت مبسوط؟",options:["Yes, I am happy to help!","No, I am a tree.","It is raining."],correct:0,keys:["yes","happy","help"],hint:"Say: Yes, I am happy to help!",hintAr:"قول: Yes, I am happy to help يعني مبسوط إني ساعدت.",praise:"You have a kind heart!"},
+{face:"🐶",who:"Rex",line:"Look! That is my house! We did it together!",prompt:"ريكس لقى بيته! احتفل معاه وقول إنكم نجحتم مع بعض.",options:["Yes! We did it together!","I want to sleep.","The house is small."],correct:0,keys:["we did it","together","yes"],hint:"Celebrate: We did it together!",hintAr:"احتفل وقول: We did it together يعني نجحنا مع بعض!",praise:"You are my best friend!"},
+{face:"🦉",who:"Owl",line:"Remember: a kind word can change a day. Goodbye, hero!",prompt:"البومة بتودّعك. ودّعها وقول إنك هتفتكر كلامها.",options:["Goodbye! I will remember.","I forgot everything.","Open the door."],correct:0,keys:["goodbye","remember","bye"],hint:"Say: Goodbye! I will remember.",hintAr:"قول: Goodbye! I will remember يعني هافتكر كلامك.",praise:"Goodbye, hero! Keep shining!"}
+]}
+];
+const LS="living-word-theatre-v1";
+let S=JSON.parse(localStorage.getItem(LS)||"{}");
+S.name=S.name||""; S.points=S.points||0; S.done=S.done||{};
+function save(){localStorage.setItem(LS,JSON.stringify(S))}
+let cur=null,sceneIdx=0,sceneScore=0,tries=0,answered=false,camStream=null;
+const $=id=>document.getElementById(id);
+function show(id){["homeView","stageView","certView"].forEach(v=>$(v).classList.toggle("hidden",v!==id));window.scrollTo(0,0)}
+function showHome(){stopCamera();renderHome();show("homeView")}
+function saveName(){S.name=$("studentName").value.trim();save();renderHome()}
+function renderHome(){
+  $("studentName").value=S.name;
+  $("totalPoints").textContent=S.points;
+  $("doneCount").textContent=Object.keys(S.done).length;
+  $("stories").innerHTML=STORIES.map(st=>
+    '<button class="story" onclick="startStory(\''+st.id+'\')">'+
+    '<div class="ic">'+st.icon+'</div><h3>'+st.title+'</h3><div class="en">'+st.en+'</div>'+
+    '<p>'+st.desc+'</p><span class="value">'+st.value+'</span>'+
+    (S.done[st.id]?'<div class="donebadge">✅ خلصتها قبل كده — أحسن نتيجة '+S.done[st.id]+' ⭐</div>':'')+
+    '</button>').join("");
+}
+function speak(text,done){
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.85;u.pitch=1.1;
+    const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("en"));
+    if(v)u.voice=v;
+    $("actor").classList.add("talking");
+    u.onend=u.onerror=()=>{$("actor").classList.remove("talking");if(done)done()};
+    speechSynthesis.speak(u);
+  }catch(e){$("actor").classList.remove("talking");if(done)done()}
+}
+function speakLine(){if(cur)speak(cur.scenes[sceneIdx].line)}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function startMic(){
+  if(!SR||answered)return;
+  const rec=new SR();rec.lang="en-US";rec.interimResults=false;rec.maxAlternatives=3;
+  const btn=$("micBtn");btn.classList.add("rec");btn.textContent="🔴 بسمعك… اتكلم!";
+  $("heard").classList.remove("hidden");$("heard").textContent="🎤 Listening...";
+  rec.onresult=e=>{
+    const alts=Array.from(e.results[0]).map(r=>r.transcript);
+    $("heard").textContent="🎤 You said: "+alts[0];
+    checkVoice(alts);
+  };
+  rec.onerror=()=>{$("heard").textContent="🎤 ما سمعتكش كويس، جرّب تاني أو اختار من الأزرار 💜"};
+  rec.onend=()=>{btn.classList.remove("rec");btn.textContent="🎤 رد بصوتك"};
+  try{rec.start()}catch(e){}
+}
+function norm(t){return t.toLowerCase().replace(/[^a-z ]/g," ").replace(/\s+/g," ").trim()}
+function checkVoice(alts){
+  const sc=cur.scenes[sceneIdx];
+  const ok=alts.some(a=>{const n=norm(a);return sc.keys.some(k=>n.includes(k))||n===norm(sc.options[sc.correct])});
+  if(ok)answerCorrect();else answerWrong();
+}
+async function toggleCamera(){camStream?stopCamera():startCamera()}
+async function startCamera(){
+  try{
+    camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false});
+    const v=$("camVideo");v.srcObject=camStream;v.classList.remove("hidden");
+    $("scenery").classList.add("hidden");
+    $("arMode").textContent="📷 واقع معزز — الشخصية في مكانك!";
+    $("camBtn").textContent="🎭 اقفل الكاميرا";
+  }catch(e){
+    $("arMode").textContent="🎭 مسرح مرسوم (الكاميرا مش متاحة)";
+  }
+}
+function stopCamera(){
+  if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}
+  const v=$("camVideo");if(v){v.srcObject=null;v.classList.add("hidden")}
+  const sc=$("scenery");if(sc)sc.classList.remove("hidden");
+  const m=$("arMode");if(m)m.textContent="🎭 مسرح مرسوم";
+  const b=$("camBtn");if(b)b.textContent="📷 شغّل الكاميرا (واقع معزز)";
+}
+function startStory(id){
+  cur=STORIES.find(s=>s.id===id);sceneIdx=0;sceneScore=0;
+  show("stageView");
+  $("storyTitle").textContent=cur.icon+" "+cur.title;
+  const scn=$("scenery");scn.className="scenery "+cur.sceneClass;
+  scn.innerHTML=cur.deco.map((d,i)=>'<span class="deco" style="top:'+(8+i*9)+'%;'+(i%2?"left":"right")+':'+(6+i*4)+'%">'+d+'</span>').join("");
+  $("micBtn").classList.toggle("hidden",!SR);
+  renderScene();
+  startCamera();
+}
+function exitStory(){if(window.speechSynthesis)speechSynthesis.cancel();showHome()}
+function renderScene(){
+  const sc=cur.scenes[sceneIdx];tries=0;answered=false;
+  $("progBar").style.width=(sceneIdx/cur.scenes.length*100)+"%";
+  $("scenePoints").textContent=sceneScore;
+  $("actorFace").textContent=sc.face;$("actorTag").textContent=sc.who;
+  $("actor").style.left=(18+sceneIdx*9)+"%";
+  $("bubbleWho").textContent=sc.who+" says:";
+  $("bubbleText").textContent=sc.line;
+  $("prompt").innerHTML="🎬 <b>المشهد "+(sceneIdx+1)+" من "+cur.scenes.length+":</b> "+sc.prompt;
+  $("heard").classList.add("hidden");$("heard").textContent="";
+  $("feedback").className="feedback";$("feedback").innerHTML="";
+  $("nextRow").classList.add("hidden");
+  const order=sc.options.map((o,i)=>i).sort(()=>Math.random()-.5);
+  $("answers").innerHTML=order.map(i=>'<button class="answer" data-i="'+i+'" onclick="pickAnswer(this,'+i+')">'+sc.options[i]+'</button>').join("");
+  setTimeout(speakLine,450);
+}
+function pickAnswer(btn,i){
+  if(answered)return;
+  if(i===cur.scenes[sceneIdx].correct){btn.classList.add("correct");answerCorrect()}
+  else{btn.classList.add("wrong");btn.disabled=true;answerWrong()}
+}
+function answerCorrect(){
+  if(answered)return;answered=true;
+  const sc=cur.scenes[sceneIdx];
+  const pts=tries===0?10:tries===1?7:5;
+  sceneScore+=pts;$("scenePoints").textContent=sceneScore;
+  document.querySelectorAll(".answer").forEach(b=>{b.disabled=true;if(+b.dataset.i===sc.correct)b.classList.add("correct")});
+  const fb=$("feedback");fb.className="feedback good";
+  fb.innerHTML="🎉 <b>برافو يا بطل! +"+pts+" ⭐</b><span class='en'>"+sc.praise+"</span>";
+  $("nextBtn").textContent=sceneIdx===cur.scenes.length-1?"شوف شهادتك 🏆":"المشهد اللي بعده 🎬";
+  $("nextRow").classList.remove("hidden");
+  confetti();speak(sc.praise);
+}
+function answerWrong(){
+  if(answered)return;tries++;
+  const sc=cur.scenes[sceneIdx];
+  const fb=$("feedback");fb.className="feedback soft";
+  fb.innerHTML="💜 <b>قربت! الشخصية بتساعدك:</b><span class='en'>"+sc.hint+"</span>"+sc.hintAr+(tries>=2?"<br>⭐ الإجابة الصح متعلم عليها بالأصفر، اضغطها وكمل!":"");
+  if(tries>=2)document.querySelectorAll(".answer").forEach(b=>{if(+b.dataset.i===sc.correct)b.classList.add("hint")});
+  speak(sc.hint);
+}
+function nextScene(){
+  sceneIdx++;
+  if(sceneIdx<cur.scenes.length){renderScene();return}
+  finishStory();
+}
+function finishStory(){
+  stopCamera();
+  const max=cur.scenes.length*10;
+  S.points+=sceneScore;
+  if(!S.done[cur.id]||sceneScore>S.done[cur.id])S.done[cur.id]=sceneScore;
+  save();
+  const stars=sceneScore>=max*.9?"⭐⭐⭐":sceneScore>=max*.65?"⭐⭐":"⭐";
+  $("certName").textContent=S.name||"بطل المسرح";
+  $("certText").innerHTML="أكمل قصة <b>«"+cur.title+"»</b> ("+cur.en+") وتحدث بالإنجليزية مع الشخصيات، وحصل على <b>"+sceneScore+" من "+max+" نقطة</b>.<br>"+cur.value;
+  $("certStars").textContent=stars;
+  $("certDate").textContent="📅 "+new Date().toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  show("certView");confetti();
+  speak("Congratulations, superstar! You finished the story!");
+}
+function confetti(){
+  const c=$("confetti");c.classList.remove("hidden");c.innerHTML="";
+  const items=["⭐","🎉","🎭","💜","🌟","🎈"];
+  for(let i=0;i<36;i++){const s=document.createElement("i");s.textContent=items[i%items.length];
+    s.style.left=Math.random()*100+"%";s.style.animationDelay=(Math.random()*.7)+"s";c.appendChild(s)}
+  setTimeout(()=>c.classList.add("hidden"),3400);
+}
+let deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;$("installBtn").classList.remove("hidden")});
+$("installBtn").onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$("installBtn").classList.add("hidden")};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+renderHome();
+</script>
+</body>
+</html>
